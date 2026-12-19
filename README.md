@@ -18,7 +18,7 @@ A starter retail shop management app with product inventory, billing, optional c
 6. Open `DukaansaathiApplication.java` and choose **Run As → Java Application** (or Spring Boot App if Spring Tools is installed).
 7. Open `frontend/dashboard.html` in your browser. Keep the backend running.
 
-Backend URL: `http://localhost:8080`
+Backend URL: `http://localhost:8081`
 Database: `dukaansaathi`
 Collections are created by MongoDB when the first records are saved.
 
@@ -43,7 +43,7 @@ Change `<java.version>25</java.version>` in `pom.xml` to your installed JDK vers
 | GET | `/api/dashboard` | Dashboard totals |
 
 ### Example: add product
-POST `http://localhost:8080/api/products`
+POST `http://localhost:8081/api/products`
 ```json
 {
   "name": "Rice",
@@ -56,7 +56,7 @@ POST `http://localhost:8080/api/products`
 ```
 
 ### Example: create bill
-POST `http://localhost:8080/api/bills`
+POST `http://localhost:8081/api/bills`
 ```json
 {
   "customerName": "Asha",
@@ -70,7 +70,7 @@ POST `http://localhost:8080/api/bills`
 The server uses the product's saved price, calculates the total without tax, and deducts stock.
 
 ### Example: mark a bill paid
-PATCH `http://localhost:8080/api/bills/BILL_ID/status`
+PATCH `http://localhost:8081/api/bills/BILL_ID/status`
 ```json
 {"paymentStatus":"PAID"}
 ```
