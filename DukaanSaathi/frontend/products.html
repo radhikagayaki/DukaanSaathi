@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Products | Dukaansaathi</title><style>
+:root{--navy:#172554;--blue:#2563eb;--bg:#f4f7fb;--ink:#172033;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h2{margin:0}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{color:#dbeafe;text-decoration:none;font-size:14px}
+main{max-width:1150px;margin:28px auto;padding:0 18px}.card{background:white;border-radius:14px;padding:20px;box-shadow:0 4px 18px #17255412;margin-bottom:18px}
+h1{font-size:26px;margin:0 0 8px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.stat{font-size:28px;font-weight:bold;margin-top:10px;color:var(--blue)}
+input,select{padding:11px;border:1px solid #cbd5e1;border-radius:8px;width:100%;margin:5px 0 12px;background:white}
+button{background:var(--blue);color:white;border:0;border-radius:8px;padding:11px 16px;cursor:pointer;margin:4px 4px 4px 0}
+button.secondary{background:#475569}button.danger{background:#dc2626}
+.rowform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:11px;border-bottom:1px solid #e2e8f0;font-size:14px}
+.notice{padding:10px;background:#eff6ff;border-radius:8px;margin:10px 0}.right{overflow:auto}
+@media(max-width:600px){header{align-items:flex-start}nav{gap:10px}h1{font-size:22px}}
+</style></head><body><header><h2>🛍️ Dukaansaathi</h2><nav><a href="dashboard.html">Dashboard</a><a href="products.html">Products</a><a href="billing.html">Billing</a><a href="payments.html">Payments</a><a href="customers.html">Customers</a><a href="reports.html">Reports</a></nav></header><main>
+<section class="card"><h1>Product management</h1><p class="muted">Add stock measured in packets, pieces, kg, litres, etc.</p><div id="message" class="notice"></div>
+<form id="productForm" class="rowform"><div><label>Product name</label><input id="name" required></div><div><label>Category</label><input id="category" placeholder="Grocery"></div><div><label>Unit</label><select id="unit"><option>piece</option><option>packet</option><option>kg</option><option>gram</option><option>litre</option><option>dozen</option></select></div><div><label>Price (₹ per unit)</label><input id="price" type="number" min="0" step="0.01" required></div><div><label>Stock quantity</label><input id="quantity" type="number" min="0" step="0.001" required></div><div><label>Low stock alert level</label><input id="lowStockLevel" type="number" min="0" step="0.001" value="5"></div><button type="submit">Save product</button></form></section>
+<section class="card"><h2>Product list</h2><div class="right"><table><thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main>
+<script>
+const API = 'http://localhost:8081/api';
+
+const productForm = document.getElementById('productForm');
+const nameInput = document.getElementById('name');
+const categoryInput = document.getElementById('category');
+const unitInput = document.getElementById('unit');
+const priceInput = document.getElementById('price');
+const quantityInput = document.getElementById('quantity');
+const lowStockInput = document.getElementById('lowStockLevel');
+const rows = document.getElementById('rows');
+const message = document.getElementById('message');
+
+async function request(path, options = {}) {
+    const response = await fetch(API + path, {
+        headers: { 'Content-Type': 'application/json' },
+        ...options
+    });
+
+    if (!response.ok) {
+        let errorMessage = 'Request failed';
+
+        try {
+            const error = await response.json();
+            errorMessage = error.message || error.error || errorMessage;
+        } catch (e) {}
+
+        throw new Error(errorMessage);
+    }
+
+    if (response.status === 204) return null;
+
+    const text = await response.text();
+    return text ? JSON.parse(text) : null;
+}
+
+function money(n) {
+    return '₹' + Number(n || 0).toFixed(2);
+}
+
+function msg(text) {
+    message.textContent = text;
+}
+
+let cache = [];
+
+async function load() {
+    try {
+        cache = await request('/products');
+
+        rows.innerHTML = cache.map(p => `
+            <tr>
+                <td>${p.name || '-'}</td>
+                <td>${p.category || '-'}</td>
+                <td>${money(p.price)} / ${p.unit || '-'}</td>
+                <td>${p.quantity} ${p.unit || ''}</td>
+                <td>
+                    <button class="danger"
+                    onclick="removeProduct('${p.id}')">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `).join('') ||
+        '<tr><td colspan="5">No products yet.</td></tr>';
+
+    } catch (error) {
+        msg(error.message);
+    }
+}
+
+productForm.addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    const product = {
+        name: nameInput.value.trim(),
+        category: categoryInput.value.trim(),
+        unit: unitInput.value,
+        price: Number(priceInput.value),
+        quantity: Number(quantityInput.value),
+        lowStockLevel: Number(lowStockInput.value)
+    };
+
+    if (!product.name) {
+        msg('Product name is required');
+        return;
+    }
+
+    try {
+        await request('/products', {
+            method: 'POST',
+            body: JSON.stringify(product)
+        });
+
+        productForm.reset();
+        lowStockInput.value = 5;
+
+        msg('Product saved successfully!');
+        await load();
+
+    } catch (error) {
+        msg(error.message);
+    }
+});
+
+async function removeProduct(id) {
+    if (!confirm('Delete this product?')) return;
+
+    try {
+        await request('/products/' + id, {
+            method: 'DELETE'
+        });
+
+        msg('Product deleted successfully!');
+        await load();
+
+    } catch (error) {
+        msg(error.message);
+    }
+}
+
+load();
+</script>
+</body></html>

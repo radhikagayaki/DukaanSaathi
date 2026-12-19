@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Payments | Dukaansaathi</title><style>
+:root{--navy:#172554;--blue:#2563eb;--bg:#f4f7fb;--ink:#172033;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h2{margin:0}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{color:#dbeafe;text-decoration:none;font-size:14px}
+main{max-width:1150px;margin:28px auto;padding:0 18px}.card{background:white;border-radius:14px;padding:20px;box-shadow:0 4px 18px #17255412;margin-bottom:18px}
+h1{font-size:26px;margin:0 0 8px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.stat{font-size:28px;font-weight:bold;margin-top:10px;color:var(--blue)}
+input,select{padding:11px;border:1px solid #cbd5e1;border-radius:8px;width:100%;margin:5px 0 12px;background:white}
+button{background:var(--blue);color:white;border:0;border-radius:8px;padding:11px 16px;cursor:pointer;margin:4px 4px 4px 0}
+button.secondary{background:#475569}button.danger{background:#dc2626}
+.rowform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:11px;border-bottom:1px solid #e2e8f0;font-size:14px}
+.notice{padding:10px;background:#eff6ff;border-radius:8px;margin:10px 0}.right{overflow:auto}
+@media(max-width:600px){header{align-items:flex-start}nav{gap:10px}h1{font-size:22px}}
+</style></head><body><header><h2>🛍️ Dukaansaathi</h2><nav><a href="dashboard.html">Dashboard</a><a href="products.html">Products</a><a href="billing.html">Billing</a><a href="payments.html">Payments</a><a href="customers.html">Customers</a><a href="reports.html">Reports</a></nav></header><main>
+<section class="card"><h1>Pending payments</h1><p class="muted">Track customer credit and mark bills as paid when money is received.</p><div id="message" class="notice"></div><div class="right"><table><thead><tr><th>Bill ID</th><th>Customer</th><th>Date</th><th>Amount</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main><script>
+const API='http://localhost:8081/api';
+async function request(path,options={}){const r=await fetch(API+path,{headers:{'Content-Type':'application/json'},...options});if(!r.ok){let e='Request failed';try{e=(await r.json()).error||e}catch{}throw new Error(e)}if(r.status===204)return null;const t=await r.text();return t?JSON.parse(t):null}
+function money(n){return '₹'+Number(n||0).toFixed(2)}function msg(s){document.getElementById('message').textContent=s}
+async function load(){try{const list=await request('/bills/unpaid');rows.innerHTML=list.map(b=>`<tr><td>${b.id}</td><td>${b.customerName||'Walk-in'}</td><td>${b.createdAt||''}</td><td>${money(b.total)}</td><td><button onclick="markPaid('${b.id}')">Mark paid</button></td></tr>`).join('')||'<tr><td colspan="5">No pending payments.</td></tr>'}catch(e){msg(e.message)}}async function markPaid(id){try{await request('/bills/'+id+'/status',{method:'PATCH',body:JSON.stringify({paymentStatus:'PAID'})});msg('Payment updated.');load()}catch(e){msg(e.message)}}load();
+</script></body></html>
