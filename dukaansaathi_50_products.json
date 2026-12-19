@@ -1,0 +1,402 @@
+[
+  {
+    "name": "Wheat",
+    "category": "Grocery",
+    "unit": "kg",
+    "price": 45,
+    "quantity": 50,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Rice",
+    "category": "Grocery",
+    "unit": "kg",
+    "price": 60,
+    "quantity": 80,
+    "lowStockLevel": 10
+  },
+  {
+    "name": "Sugar",
+    "category": "Grocery",
+    "unit": "kg",
+    "price": 45,
+    "quantity": 40,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Toor Dal",
+    "category": "Grocery",
+    "unit": "kg",
+    "price": 140,
+    "quantity": 30,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Moong Dal",
+    "category": "Grocery",
+    "unit": "kg",
+    "price": 120,
+    "quantity": 25,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Chana Dal",
+    "category": "Grocery",
+    "unit": "kg",
+    "price": 90,
+    "quantity": 35,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Besan",
+    "category": "Grocery",
+    "unit": "kg",
+    "price": 100,
+    "quantity": 20,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Poha",
+    "category": "Grocery",
+    "unit": "kg",
+    "price": 55,
+    "quantity": 25,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Rava",
+    "category": "Grocery",
+    "unit": "kg",
+    "price": 50,
+    "quantity": 20,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Maida",
+    "category": "Grocery",
+    "unit": "kg",
+    "price": 45,
+    "quantity": 20,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Salt",
+    "category": "Grocery",
+    "unit": "packet",
+    "price": 25,
+    "quantity": 60,
+    "lowStockLevel": 10
+  },
+  {
+    "name": "Turmeric Powder",
+    "category": "Grocery",
+    "unit": "packet",
+    "price": 30,
+    "quantity": 40,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Red Chilli Powder",
+    "category": "Grocery",
+    "unit": "packet",
+    "price": 45,
+    "quantity": 35,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Coriander Powder",
+    "category": "Grocery",
+    "unit": "packet",
+    "price": 40,
+    "quantity": 30,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Sunflower Oil",
+    "category": "Grocery",
+    "unit": "litre",
+    "price": 150,
+    "quantity": 25,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Mustard Oil",
+    "category": "Grocery",
+    "unit": "litre",
+    "price": 170,
+    "quantity": 15,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Tea Powder",
+    "category": "Grocery",
+    "unit": "packet",
+    "price": 120,
+    "quantity": 20,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Coffee",
+    "category": "Grocery",
+    "unit": "packet",
+    "price": 90,
+    "quantity": 15,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Biscuits",
+    "category": "Packaged Food",
+    "unit": "packet",
+    "price": 20,
+    "quantity": 50,
+    "lowStockLevel": 10
+  },
+  {
+    "name": "Bread",
+    "category": "Packaged Food",
+    "unit": "piece",
+    "price": 40,
+    "quantity": 15,
+    "lowStockLevel": 3
+  },
+  {
+    "name": "Maggi Noodles",
+    "category": "Packaged Food",
+    "unit": "packet",
+    "price": 15,
+    "quantity": 60,
+    "lowStockLevel": 10
+  },
+  {
+    "name": "Chips",
+    "category": "Packaged Food",
+    "unit": "packet",
+    "price": 20,
+    "quantity": 45,
+    "lowStockLevel": 10
+  },
+  {
+    "name": "Namkeen",
+    "category": "Packaged Food",
+    "unit": "packet",
+    "price": 50,
+    "quantity": 25,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Chocolate",
+    "category": "Packaged Food",
+    "unit": "piece",
+    "price": 20,
+    "quantity": 40,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Jam",
+    "category": "Packaged Food",
+    "unit": "jar",
+    "price": 120,
+    "quantity": 10,
+    "lowStockLevel": 2
+  },
+  {
+    "name": "Tomato Ketchup",
+    "category": "Packaged Food",
+    "unit": "bottle",
+    "price": 110,
+    "quantity": 12,
+    "lowStockLevel": 3
+  },
+  {
+    "name": "Amul Milk",
+    "category": "Dairy",
+    "unit": "litre",
+    "price": 60,
+    "quantity": 30,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Curd",
+    "category": "Dairy",
+    "unit": "packet",
+    "price": 30,
+    "quantity": 20,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Butter",
+    "category": "Dairy",
+    "unit": "packet",
+    "price": 60,
+    "quantity": 15,
+    "lowStockLevel": 3
+  },
+  {
+    "name": "Paneer",
+    "category": "Dairy",
+    "unit": "packet",
+    "price": 100,
+    "quantity": 10,
+    "lowStockLevel": 2
+  },
+  {
+    "name": "Cheese Slices",
+    "category": "Dairy",
+    "unit": "packet",
+    "price": 120,
+    "quantity": 12,
+    "lowStockLevel": 3
+  },
+  {
+    "name": "Milk Powder",
+    "category": "Dairy",
+    "unit": "packet",
+    "price": 180,
+    "quantity": 10,
+    "lowStockLevel": 2
+  },
+  {
+    "name": "Notebook",
+    "category": "Stationery",
+    "unit": "piece",
+    "price": 50,
+    "quantity": 40,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Pen",
+    "category": "Stationery",
+    "unit": "piece",
+    "price": 10,
+    "quantity": 100,
+    "lowStockLevel": 20
+  },
+  {
+    "name": "Pencil",
+    "category": "Stationery",
+    "unit": "piece",
+    "price": 5,
+    "quantity": 100,
+    "lowStockLevel": 20
+  },
+  {
+    "name": "Eraser",
+    "category": "Stationery",
+    "unit": "piece",
+    "price": 5,
+    "quantity": 60,
+    "lowStockLevel": 10
+  },
+  {
+    "name": "Sharpener",
+    "category": "Stationery",
+    "unit": "piece",
+    "price": 10,
+    "quantity": 50,
+    "lowStockLevel": 10
+  },
+  {
+    "name": "Geometry Box",
+    "category": "Stationery",
+    "unit": "piece",
+    "price": 120,
+    "quantity": 15,
+    "lowStockLevel": 3
+  },
+  {
+    "name": "A4 Paper",
+    "category": "Stationery",
+    "unit": "packet",
+    "price": 250,
+    "quantity": 10,
+    "lowStockLevel": 2
+  },
+  {
+    "name": "Drawing Book",
+    "category": "Stationery",
+    "unit": "piece",
+    "price": 60,
+    "quantity": 20,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Shampoo",
+    "category": "Skincare",
+    "unit": "bottle",
+    "price": 180,
+    "quantity": 15,
+    "lowStockLevel": 3
+  },
+  {
+    "name": "Soap",
+    "category": "Skincare",
+    "unit": "piece",
+    "price": 40,
+    "quantity": 50,
+    "lowStockLevel": 10
+  },
+  {
+    "name": "Face Wash",
+    "category": "Skincare",
+    "unit": "tube",
+    "price": 150,
+    "quantity": 12,
+    "lowStockLevel": 3
+  },
+  {
+    "name": "Moisturizer",
+    "category": "Skincare",
+    "unit": "bottle",
+    "price": 200,
+    "quantity": 10,
+    "lowStockLevel": 2
+  },
+  {
+    "name": "Hair Oil",
+    "category": "Skincare",
+    "unit": "bottle",
+    "price": 120,
+    "quantity": 15,
+    "lowStockLevel": 3
+  },
+  {
+    "name": "Toothpaste",
+    "category": "Skincare",
+    "unit": "tube",
+    "price": 90,
+    "quantity": 25,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Toothbrush",
+    "category": "Skincare",
+    "unit": "piece",
+    "price": 30,
+    "quantity": 30,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Apples",
+    "category": "Fruits",
+    "unit": "kg",
+    "price": 180,
+    "quantity": 20,
+    "lowStockLevel": 5
+  },
+  {
+    "name": "Bananas",
+    "category": "Fruits",
+    "unit": "dozen",
+    "price": 60,
+    "quantity": 15,
+    "lowStockLevel": 3
+  },
+  {
+    "name": "Oranges",
+    "category": "Fruits",
+    "unit": "kg",
+    "price": 80,
+    "quantity": 20,
+    "lowStockLevel": 5
+  }
+]
