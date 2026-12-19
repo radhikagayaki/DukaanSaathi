@@ -1,0 +1,70 @@
+{
+  "info": {
+    "name": "Dukaansaathi API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "List products",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/products"
+          }
+        },
+        {
+          "name": "Add product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rice\",\n  \"category\": \"Grocery\",\n  \"unit\": \"kg\",\n  \"price\": 60,\n  \"quantity\": 25,\n  \"lowStockLevel\": 5\n}"
+            },
+            "url": "http://localhost:8080/api/products"
+          }
+        },
+        {
+          "name": "Delete all products (DANGER)",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8080/api/products"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bills",
+      "item": [
+        {
+          "name": "List bills",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/bills"
+          }
+        },
+        {
+          "name": "List unpaid bills",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/bills/unpaid"
+          }
+        },
+        {
+          "name": "Dashboard summary",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/dashboard"
+          }
+        }
+      ]
+    }
+  ]
+}

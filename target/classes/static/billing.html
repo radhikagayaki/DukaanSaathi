@@ -1,0 +1,759 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billing | Dukaansaathi</title>
+
+<style>
+:root {
+    --navy: #172554;
+    --blue: #2563eb;
+    --bg: #f4f7fb;
+    --ink: #172033;
+    --muted: #64748b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    font-family: Arial, sans-serif;
+    color: var(--ink);
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h2 { margin: 0; }
+
+nav {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #dbeafe;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+main {
+    max-width: 1150px;
+    margin: 28px auto;
+    padding: 0 18px;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 18px #17255412;
+    margin-bottom: 18px;
+}
+
+h1 { font-size: 26px; margin: 0 0 8px; }
+
+.muted { color: var(--muted); }
+
+.rowform {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    align-items: end;
+}
+
+input, select {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    width: 100%;
+    margin: 5px 0 12px;
+    background: white;
+}
+
+button {
+    background: var(--blue);
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 16px;
+    cursor: pointer;
+    margin: 4px 4px 4px 0;
+}
+
+button.secondary { background: #475569; }
+button.danger { background: #dc2626; }
+button.whatsapp { background: #15803d; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th, td {
+    text-align: left;
+    padding: 11px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.notice {
+    padding: 10px;
+    background: #eff6ff;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.right { overflow: auto; }
+
+#receiptSection {
+    display: none;
+}
+
+.receipt {
+    max-width: 650px;
+    margin: 15px auto;
+    padding: 30px;
+    border: 1px solid #cbd5e1;
+    background: white;
+    color: #111827;
+    border-radius: 8px;
+}
+
+.receipt-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.receipt-header h1 {
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.receipt-header p {
+    margin: 5px;
+    color: #475569;
+}
+
+.receipt-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+.receipt table th,
+.receipt table td {
+    border-bottom: 1px solid #d1d5db;
+}
+
+.receipt-total {
+    text-align: right;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.receipt-footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.receipt-actions {
+    text-align: center;
+    margin: 15px 0 30px;
+}
+
+@media(max-width:600px) {
+    header { align-items: flex-start; }
+    nav { gap: 10px; }
+    h1 { font-size: 22px; }
+    .receipt { padding: 15px; }
+    .receipt-details { grid-template-columns: 1fr; }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #receiptSection,
+    #receiptSection * {
+        visibility: visible;
+    }
+
+    header,
+    #billingCard,
+    .receipt-actions {
+        display: none !important;
+    }
+
+    #receiptSection {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+
+    .receipt {
+        border: none;
+        box-shadow: none;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🛍️ Dukaansaathi</h2>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="products.html">Products</a>
+        <a href="billing.html">Billing</a>
+        <a href="payments.html">Payments</a>
+        <a href="customers.html">Customers</a>
+        <a href="reports.html">Reports</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="card" id="billingCard">
+
+    <h1>Create a retail bill</h1>
+
+    <p class="muted">
+        Select products and quantities. The saved bill reduces stock automatically.
+    </p>
+
+    <div id="message" class="notice"></div>
+
+    <div class="rowform">
+
+        <div>
+            <label>Customer name (optional)</label>
+            <input type="text" id="customerName"
+                   placeholder="Enter customer name" autocomplete="off">
+        </div>
+
+        <div>
+            <label>Phone (optional)</label>
+            <input type="tel" id="customerPhone"
+                   placeholder="Enter phone number" autocomplete="off">
+        </div>
+
+        <div>
+            <label>Payment status</label>
+            <select id="paymentStatus">
+                <option value="PAID">Paid</option>
+                <option value="UNPAID">Unpaid / Credit</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="rowform">
+
+        <div>
+            <label>Product</label>
+            <select id="productSelect"></select>
+        </div>
+
+        <div>
+            <label>Quantity</label>
+            <input type="number" id="qty"
+                   min="0.001" step="0.001" value="1">
+        </div>
+
+        <div>
+            <button type="button" onclick="addItem()">Add item</button>
+        </div>
+
+    </div>
+
+    <div class="right">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Rate</th>
+                    <th>Amount</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="cartRows"></tbody>
+        </table>
+    </div>
+
+    <h2 id="total">Total: ₹0.00</h2>
+
+    <button type="button" id="saveButton" onclick="saveBill()">
+        Save bill
+    </button>
+
+</section>
+
+<!-- GENERATED RECEIPT -->
+
+<section id="receiptSection">
+
+    <div class="receipt" id="receipt">
+
+        <div class="receipt-header">
+            <h1>🛍️ DUKAANSAATHI</h1>
+            <p>RETAIL STORE</p>
+            <h2>CASH RECEIPT</h2>
+            <p id="receiptBillNumber"></p>
+        </div>
+
+        <hr>
+
+        <div class="receipt-details">
+            <div>
+                <strong>Customer:</strong>
+                <span id="receiptCustomer"></span>
+            </div>
+
+            <div>
+                <strong>Phone:</strong>
+                <span id="receiptPhone"></span>
+            </div>
+
+            <div>
+                <strong>Date:</strong>
+                <span id="receiptDate"></span>
+            </div>
+
+            <div>
+                <strong>Payment:</strong>
+                <span id="receiptPayment"></span>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Rate</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+
+            <tbody id="receiptItems"></tbody>
+        </table>
+
+        <div class="receipt-total">
+            Grand Total: <span id="receiptTotal"></span>
+        </div>
+
+        <div class="receipt-footer">
+            <h3>Thank you for shopping with us!</h3>
+            <p>Please visit again.</p>
+        </div>
+
+    </div>
+
+    <div class="receipt-actions">
+
+        <button type="button" onclick="printBill()">
+            🖨️ Print Bill
+        </button>
+
+        <button type="button" class="whatsapp"
+                id="whatsappButton" onclick="sendWhatsApp()">
+            Send on WhatsApp
+        </button>
+
+        <button type="button" class="secondary"
+                onclick="newBill()">
+            Create New Bill
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+<script>
+
+const API = 'http://localhost:8081/api';
+
+const customerNameInput = document.getElementById('customerName');
+const customerPhoneInput = document.getElementById('customerPhone');
+const paymentStatusInput = document.getElementById('paymentStatus');
+const productSelect = document.getElementById('productSelect');
+const qtyInput = document.getElementById('qty');
+const cartRows = document.getElementById('cartRows');
+const totalElement = document.getElementById('total');
+const messageElement = document.getElementById('message');
+const saveButton = document.getElementById('saveButton');
+
+let productsList = [];
+let cart = [];
+let lastSavedBill = null;
+let lastReceiptItems = [];
+
+async function request(path, options = {}) {
+
+    const r = await fetch(API + path, {
+        headers: { 'Content-Type': 'application/json' },
+        ...options
+    });
+
+    if (!r.ok) {
+        let error = 'Request failed';
+
+        try {
+            const data = await r.json();
+            error = data.error || data.message || error;
+        } catch {}
+
+        throw new Error(error);
+    }
+
+    if (r.status === 204) return null;
+
+    const text = await r.text();
+    return text ? JSON.parse(text) : null;
+}
+
+function money(n) {
+    return '₹' + Number(n || 0).toFixed(2);
+}
+
+function msg(s) {
+    messageElement.textContent = s;
+}
+
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[char]);
+}
+
+async function init() {
+
+    try {
+        productsList = await request('/products');
+
+        if (!productsList || productsList.length === 0) {
+            productSelect.innerHTML =
+                '<option value="">No products available</option>';
+            return;
+        }
+
+        productSelect.innerHTML =
+            '<option value="">Select product</option>' +
+            productsList.map(p => `
+                <option value="${escapeHtml(p.id)}">
+                    ${escapeHtml(p.name)} — ${money(p.price)} / ${escapeHtml(p.unit)}
+                    (stock ${escapeHtml(p.quantity)})
+                </option>
+            `).join('');
+
+    } catch (e) {
+        msg('Unable to load products: ' + e.message);
+    }
+}
+
+function render() {
+
+    cartRows.innerHTML = cart.map((x, i) => `
+        <tr>
+            <td>${escapeHtml(x.productName)}</td>
+            <td>${x.quantity}</td>
+            <td>${money(x.price)}</td>
+            <td>${money(x.quantity * x.price)}</td>
+            <td>
+                <button type="button" class="danger"
+                    onclick="removeItem(${i})">
+                    Remove
+                </button>
+            </td>
+        </tr>
+    `).join('');
+
+    const grandTotal = cart.reduce(
+        (sum, x) => sum + x.quantity * x.price, 0
+    );
+
+    totalElement.textContent = 'Total: ' + money(grandTotal);
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    render();
+}
+
+function addItem() {
+
+    const selectedId = productSelect.value;
+
+    const p = productsList.find(
+        x => String(x.id) === String(selectedId)
+    );
+
+    const q = Number(qtyInput.value);
+
+    if (!p || q <= 0 || !Number.isFinite(q)) {
+        msg('Choose a product and enter a valid quantity.');
+        return;
+    }
+
+    const already = cart
+        .filter(x => x.productId === p.id)
+        .reduce((sum, x) => sum + x.quantity, 0);
+
+    if (already + q > p.quantity) {
+        msg('Quantity exceeds available stock.');
+        return;
+    }
+
+    cart.push({
+        productId: p.id,
+        productName: p.name,
+        quantity: q,
+        price: p.price
+    });
+
+    render();
+    msg('Product added successfully.');
+}
+
+async function saveBill() {
+
+    if (!cart.length) {
+        msg('Add at least one product.');
+        return;
+    }
+
+    saveButton.disabled = true;
+
+    try {
+
+        const name = customerNameInput.value.trim();
+        const phone = customerPhoneInput.value.trim();
+
+        // Keep a copy of items before clearing the cart.
+        const itemsForReceipt = cart.map(item => ({ ...item }));
+
+        const billData = {
+            customerName: name,
+            customerPhone: phone,
+            items: cart,
+            paymentStatus: paymentStatusInput.value
+        };
+
+        const b = await request('/bills', {
+            method: 'POST',
+            body: JSON.stringify(billData)
+        });
+
+        // Use the saved backend response as the source of truth.
+        lastSavedBill = b;
+        lastReceiptItems = Array.isArray(b.items) && b.items.length
+            ? b.items
+            : itemsForReceipt;
+
+        generateReceipt(b);
+
+        cart = [];
+        render();
+
+        document.getElementById('receiptSection').style.display = 'block';
+
+        msg('Bill saved successfully! Receipt generated.');
+
+        await init();
+
+        document.getElementById('receiptSection')
+            .scrollIntoView({ behavior: 'smooth' });
+
+    } catch (e) {
+
+        msg('Error saving bill: ' + e.message);
+
+    } finally {
+        saveButton.disabled = false;
+    }
+}
+
+function generateReceipt(b) {
+
+    const items = lastReceiptItems;
+
+    document.getElementById('receiptBillNumber').textContent =
+        'Bill No: ' + (b.id || 'Saved');
+
+    document.getElementById('receiptCustomer').textContent =
+        b.customerName || 'Walk-in Customer';
+
+    document.getElementById('receiptPhone').textContent =
+        b.customerPhone || 'Not provided';
+
+    const date = b.createdAt
+        ? new Date(b.createdAt)
+        : new Date();
+
+    document.getElementById('receiptDate').textContent =
+        date.toLocaleString('en-IN');
+
+    document.getElementById('receiptPayment').textContent =
+        b.paymentStatus || 'PAID';
+
+    document.getElementById('receiptItems').innerHTML =
+        items.map(item => {
+
+            const name = item.productName || item.name || 'Product';
+            const quantity = Number(item.quantity || 0);
+            const price = Number(item.price || 0);
+
+            return `
+                <tr>
+                    <td>${escapeHtml(name)}</td>
+                    <td>${quantity}</td>
+                    <td>${money(price)}</td>
+                    <td>${money(quantity * price)}</td>
+                </tr>
+            `;
+
+        }).join('');
+
+    document.getElementById('receiptTotal').textContent =
+        money(b.total);
+
+    const whatsappButton =
+        document.getElementById('whatsappButton');
+
+    whatsappButton.style.display =
+        b.customerPhone && b.customerPhone.trim()
+            ? 'inline-block'
+            : 'none';
+}
+
+function printBill() {
+
+    if (!lastSavedBill) {
+        alert('Please save a bill first.');
+        return;
+    }
+
+    window.print();
+}
+
+function sendWhatsApp() {
+
+    if (!lastSavedBill) {
+        alert('Please save a bill first.');
+        return;
+    }
+
+    const phone = String(lastSavedBill.customerPhone || '')
+        .replace(/\D/g, '');
+
+    if (!phone) {
+        alert('Customer phone number is not available.');
+        return;
+    }
+
+    // Add India's country code when a 10-digit mobile number is entered.
+    const finalPhone = phone.length === 10
+        ? '91' + phone
+        : phone;
+
+    const bill = lastSavedBill;
+
+    let message =
+        '*DUKAANSAATHI - BILL RECEIPT*\n\n' +
+        'Bill No: ' + (bill.id || '') + '\n' +
+        'Customer: ' + (bill.customerName || 'Walk-in Customer') + '\n' +
+        'Date: ' + document.getElementById('receiptDate').textContent +
+        '\n\n*Items:*\n';
+
+    lastReceiptItems.forEach(item => {
+
+        const name = item.productName || item.name || 'Product';
+
+        message +=
+            name + ' | Qty: ' + item.quantity +
+            ' | Rate: ' + money(item.price) +
+            ' | Amount: ' + money(item.quantity * item.price) +
+            '\n';
+    });
+
+    message +=
+        '\n*Grand Total: ' + money(bill.total) + '*' +
+        '\nPayment Status: ' + (bill.paymentStatus || '') +
+        '\n\nThank you for shopping with us!';
+
+    const whatsappUrl =
+        'https://wa.me/' + finalPhone +
+        '?text=' + encodeURIComponent(message);
+
+    window.open(whatsappUrl, '_blank');
+}
+
+function newBill() {
+
+    lastSavedBill = null;
+    lastReceiptItems = [];
+
+    document.getElementById('receiptSection').style.display = 'none';
+
+    customerNameInput.value = '';
+    customerPhoneInput.value = '';
+    paymentStatusInput.value = 'PAID';
+    qtyInput.value = 1;
+
+    cart = [];
+    render();
+
+    msg('Ready to create a new bill.');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+init();
+render();
+
+</script>
+
+</body>
+</html>
